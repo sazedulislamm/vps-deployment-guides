@@ -79,23 +79,18 @@ sudo nano /etc/nginx/sites-available/frontend
 
 ```nginx
 server {
-		listen 80;
-		listen [::]:80;
-
-		server_name frontend.yourdomain.com;
-
-		root /var/www/frontend/<project-folder>/dist;
-		index index.html;
-
-		location / {
-				try_files $uri $uri/ /index.html;
-		}
-
-		<!-- location ~* \.(js|css|png|jpg|jpeg|gif|svg|ico|webp|woff|woff2|ttf|eot)$ {
-				expires 30d;
-				add_header Cache-Control "public, max-age=2592000, immutable";
-				try_files $uri =404;
-		} -->
+	listen 80;
+	listen [::]:80;
+	
+	server_name frontend.yourdomain.com;
+	location / {
+		proxy_pass http://localhost:3000;
+		proxy_http_version 1.1;
+		proxy_set_header Upgrade $http_upgrade;
+		proxy_set_header Connection 'upgrade';
+		proxy_set_header Host $host;
+		proxy_cache_bypass $http_upgrade;
+	}
 }
 ```
 
@@ -123,9 +118,11 @@ sudo ln -s /snap/bin/certbot /usr/bin/certbot
 sudo certbot --nginx -d frontend.yourdomain.com
 ```
 
-## 14. Verify Deployment
+## 14. Start & Verify Deployment
 
 ```bash
+# for nextjs
+pm2 start npm --name "frontend" -- start
 pm2 list
 sudo systemctl status nginx
 ```
