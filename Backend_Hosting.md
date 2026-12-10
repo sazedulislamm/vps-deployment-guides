@@ -58,9 +58,9 @@ exit
 ## 7. Enable PostgreSQL Remote Access
 
 ```bash
-sudo nano /etc/postgresql/17/main/postgresql.conf
+sudo nano /etc/postgresql/18/main/postgresql.conf
 # listen_addresses = '*'
-sudo nano /etc/postgresql/17/main/pg_hba.conf
+sudo nano /etc/postgresql/18/main/pg_hba.conf
 # host    all             all             0.0.0.0/0               md5
 sudo ufw allow 5432/tcp
 sudo systemctl restart postgresql
